@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: 7z x *.zip
-      - run: cargo build --release
+      - run: cargo build --release --features iced/wgpu,iced/tiny-skia,iced/thread-pool
         working-directory: offline-chess-puzzles-main
       - run: |
           New-Item -ItemType Directory -Force out/puzzles, out/engines
